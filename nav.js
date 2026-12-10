@@ -23,24 +23,39 @@ function statoOrari(data, minuti) {
         });
     };
     const oggi = fasce(data);
+    const g = giorno(data).getUTCDay();
+    const riapertura = () => {
+        for (let n = 1; n < 90; n++) {
+            const d = dopo(data, n), f = fasce(d);
+            if (!f.length) continue;
+            const quando = n === 1 ? 'domani' : n < 7 ? GIORNI[giorno(d).getUTCDay()]
+                : giorno(d).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+            return { quando, apre: f[0].apre };
+        }
+        return null;
+    };
     for (let i = 0; i < oggi.length; i++) {
         const f = oggi[i];
         if (minuti >= f.da && minuti < f.a) return { aperto: true, stato: 'aperto', testo: `Aperto ora · fino alle ${f.chiude}` };
-        if (minuti < f.da) return { aperto: false, stato: 'chiuso', testo: `Chiuso · ${i === 0 ? 'apriamo' : 'riapriamo'} alle ${f.apre}` };
+        if (minuti < f.da) {
+            if (i === 1 && !inFerie(data)) {
+                return { aperto: false, stato: 'appuntamento', testo: `Solo urgenze (328 053 3005) · riapriamo alle ${f.apre}` };
+            }
+            return { aperto: false, stato: 'chiuso', testo: `Chiuso · ${i === 0 ? 'apriamo' : 'riapriamo'} alle ${f.apre}` };
+        }
     }
-    const g = giorno(data).getUTCDay();
     if (!inFerie(data) && g === 6 && minuti < 12 * 60 + 30) {
         return { aperto: false, stato: 'appuntamento', testo: 'Sabato mattina su appuntamento · urgenze 328 053 3005' };
     }
-    for (let n = 1; n < 90; n++) {
-        const d = dopo(data, n), f = fasce(d);
-        if (!f.length) continue;
-        const quando = n === 1 ? 'domani' : n < 7 ? GIORNI[giorno(d).getUTCDay()]
-            : giorno(d).toLocaleDateString('it-IT', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
-        if (!inFerie(data) && (g === 0 || g === 6)) {
-            return { aperto: false, stato: 'chiuso', testo: `Solo urgenze (328 053 3005) · riapriamo ${quando} alle ${f[0].apre}` };
+    const r = riapertura();
+    if (r) {
+        if (!inFerie(data) && g >= 1 && g <= 5 && minuti < 22 * 60) {
+            return { aperto: false, stato: 'appuntamento', testo: `Urgenze fino alle 22:00 (328 053 3005) · riapriamo ${r.quando} alle ${r.apre}` };
         }
-        return { aperto: false, stato: 'chiuso', testo: `Chiuso · riapriamo ${quando} alle ${f[0].apre}` };
+        if (!inFerie(data) && (g === 0 || g === 6)) {
+            return { aperto: false, stato: 'chiuso', testo: `Solo urgenze (328 053 3005) · riapriamo ${r.quando} alle ${r.apre}` };
+        }
+        return { aperto: false, stato: 'chiuso', testo: `Chiuso · riapriamo ${r.quando} alle ${r.apre}` };
     }
     return { aperto: false, stato: 'chiuso', testo: 'Chiuso' };
 }
