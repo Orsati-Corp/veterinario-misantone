@@ -66,14 +66,12 @@ html:has(dialog[open]) { overflow: hidden; }
     *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
-@keyframes menu-in {
-    from { transform: translateX(1rem); }
-    to { transform: none; }
-}
-#mobile-menu[open] { opacity: 1; transform: none; animation: menu-in .18s ease-out; }
-#mobile-menu.chiusura { opacity: 0; transform: translateX(1rem); transition: opacity .15s ease, transform .15s ease; }
-#mobile-menu::backdrop { background-color: rgb(9 20 5 / .35); transition: opacity .15s ease; }
-#mobile-menu.chiusura::backdrop { opacity: 0; }
+/* Menu mobile (<dialog id="mobile-menu">): card centrata con dissolvenza stile Tana di Lucifero */
+#mobile-menu { opacity: 0; transform: translateY(.75rem) scale(.98); transition: opacity .22s ease, transform .22s ease; }
+#mobile-menu.aperto { opacity: 1; transform: none; }
+#mobile-menu::backdrop { background-color: rgb(9 20 5 / 0); backdrop-filter: blur(0px); transition: background-color .22s ease, backdrop-filter .22s ease; }
+#mobile-menu.aperto::backdrop { background-color: rgb(9 20 5 / .4); backdrop-filter: blur(4px); }
+#mobile-menu a[aria-current="page"] { text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 2px; }
 
 /* Lightbox galleria fotografica (stile Cosmos) */
 @keyframes dialog-in {
