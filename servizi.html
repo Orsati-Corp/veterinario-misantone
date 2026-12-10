@@ -77,24 +77,8 @@
 <body class="bg-white text-wix-dark font-sans antialiased selection:bg-wix-teal selection:text-white">
     <a href="#contenuto" class="skip-link">Salta al contenuto</a>
 
-    <header class="bg-white/95 backdrop-blur-sm sticky top-0 z-40 border-b border-wix-teal/10">
+    <header class="bg-white md:bg-white/95 md:backdrop-blur-md md:sticky md:top-0 z-30 border-b border-wix-teal/10">
         <div class="max-w-[1280px] mx-auto px-4 md:px-8 pt-4 pb-4 md:pt-6 md:pb-5 relative">
-            <div class="flex items-center justify-between md:hidden mb-2">
-                <div class="flex items-center gap-2.5">
-                    <a href="https://www.facebook.com/AmbulatorioVeterinarioMisantone" target="_blank" rel="noopener noreferrer" aria-label="Pagina Facebook" class="p-1.5 rounded-full bg-wix-sage hover:bg-wix-sageDeep transition-colors">
-                        <img src="img/fb-black.png" alt="Facebook" width="37" height="37" class="w-6 h-6">
-                    </a>
-                    <a href="https://www.instagram.com/misanvet/?hl=it" target="_blank" rel="noopener noreferrer" aria-label="Profilo Instagram" class="p-1.5 rounded-full bg-wix-sage hover:bg-wix-sageDeep transition-colors">
-                        <img src="img/ig-black.png" alt="Instagram" width="37" height="37" class="w-6 h-6">
-                    </a>
-                </div>
-                <button type="button" id="menu-open" aria-label="Apri menu" aria-haspopup="dialog" aria-controls="mobile-menu" class="p-2 rounded-xl bg-wix-sage text-wix-teal hover:bg-wix-sageDeep transition-colors">
-                    <svg class="w-7 h-6" viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-                        <path d="M4 5h24M4 12h24M4 19h24"/>
-                    </svg>
-                </button>
-            </div>
-
             <div class="hidden md:flex items-center gap-2.5 absolute right-8 top-7">
                 <a href="https://www.facebook.com/AmbulatorioVeterinarioMisantone" target="_blank" rel="noopener noreferrer" aria-label="Pagina Facebook" class="p-2 rounded-full bg-wix-sage hover:bg-wix-sageDeep hover:-translate-y-0.5 transition-all">
                     <img src="img/fb-black.png" alt="Facebook" width="37" height="37" class="w-7 h-7">
@@ -108,7 +92,7 @@
                 <a href="index.html" class="order-2 md:order-1 mt-1 md:mt-0 group">
                     <img src="img/logo-header.webp" alt="Logo Ambulatorio Veterinario Misantone" width="96" height="71" class="w-[78px] h-[58px] md:w-[92px] md:h-[68px] object-contain transition-transform duration-300 group-hover:scale-105">
                 </a>
-                <p class="order-1 md:order-2 font-title font-bold text-[26px] md:text-[38px] leading-[1.2] tracking-[0.04em] text-wix-teal text-center max-w-[320px] md:max-w-none mt-1">
+                <p class="order-1 md:order-2 font-title font-bold text-[24px] md:text-[38px] leading-[1.2] tracking-[0.04em] text-wix-teal text-center max-w-[260px] md:max-w-none mt-1">
                     <a href="index.html" class="hover:opacity-90 transition-opacity">Ambulatorio Veterinario Misantone</a>
                 </p>
             </div>
@@ -123,6 +107,12 @@
             </nav>
         </div>
     </header>
+
+    <button type="button" id="menu-open" aria-label="Apri menu" aria-haspopup="dialog" aria-controls="mobile-menu" class="md:hidden fixed top-4 right-4 z-40 p-2.5 rounded-2xl bg-white/95 backdrop-blur-md border border-wix-teal/20 text-wix-teal shadow-card hover:bg-wix-sage active:scale-95 transition-all">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+    </button>
 
     <dialog id="mobile-menu" aria-label="Menu di navigazione" class="m-0 ml-auto h-full max-h-none w-[300px] max-w-[85vw] bg-wix-sage text-wix-dark p-6 shadow-2xl border-l border-wix-teal/15">
         <div class="flex items-center justify-between mb-8 pb-4 border-b border-wix-teal/10">
@@ -139,6 +129,16 @@
             <a href="servizi.html" aria-current="page" class="py-3 px-4 rounded-xl font-sans text-[18px] text-wix-teal bg-white shadow-sm font-semibold transition-all">Servizi</a>
             <a href="contattaci.html" class="py-3 px-4 rounded-xl font-sans text-[18px] text-wix-dark hover:text-wix-teal hover:bg-white/60 transition-all">Contattaci</a>
         </nav>
+        <div class="mt-8 pt-6 border-t border-wix-teal/10 flex items-center justify-center gap-3">
+            <a href="https://www.facebook.com/AmbulatorioVeterinarioMisantone" target="_blank" rel="noopener noreferrer" aria-label="Pagina Facebook" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-wix-dark hover:text-wix-teal shadow-sm font-sans text-sm font-medium active:scale-95 transition-all">
+                <img src="img/fb-black.png" alt="Facebook" width="37" height="37" class="w-5 h-5">
+                <span>Facebook</span>
+            </a>
+            <a href="https://www.instagram.com/misanvet/?hl=it" target="_blank" rel="noopener noreferrer" aria-label="Profilo Instagram" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-wix-dark hover:text-wix-teal shadow-sm font-sans text-sm font-medium active:scale-95 transition-all">
+                <img src="img/ig-black.png" alt="Instagram" width="37" height="37" class="w-5 h-5">
+                <span>Instagram</span>
+            </a>
+        </div>
     </dialog>
 
     <main id="contenuto">
