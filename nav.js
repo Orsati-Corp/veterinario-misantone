@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
         setInterval(aggiornaStato, 60000);
     }
 
-    // Barra azioni rapide mobile (Chiama / WhatsApp / Mappa)
+    // Barra azioni rapide mobile (Chiama / WhatsApp / Menù)
     if (!document.getElementById('mobile-dock')) {
         const dock = document.createElement('div');
         dock.id = 'mobile-dock';
@@ -91,10 +91,18 @@ document.addEventListener('DOMContentLoaded', () => {
             a.innerHTML = `${icona}<span>${testo}</span>`;
             return a;
         };
+        const menuBtn = document.createElement('button');
+        menuBtn.type = 'button';
+        menuBtn.id = 'menu-open';
+        menuBtn.setAttribute('aria-label', 'Apri menu');
+        menuBtn.setAttribute('aria-haspopup', 'dialog');
+        menuBtn.setAttribute('aria-controls', 'mobile-menu');
+        menuBtn.className = 'flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-wix-sage text-wix-dark hover:bg-wix-sageDeep font-sans font-semibold text-[13px] active:scale-[0.98] transition-transform';
+        menuBtn.innerHTML = '<svg class="w-4 h-4 shrink-0 text-wix-teal" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menù</span>';
         dock.append(
             btn('tel:+390861241533', 'Chiama', '<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>', false, true),
             btn('https://wa.me/393283666840', 'WhatsApp', '<svg class="w-4 h-4 shrink-0 text-emerald-600" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.79 14.12c-.24.68-1.41 1.3-1.95 1.38-.52.08-1.18.11-1.91-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.37-5.16-4.57-.15-.2-1.23-1.64-1.23-3.13s.78-2.22 1.06-2.52c.28-.3.61-.38.81-.38h.58c.19 0 .44-.07.69.53.25.6.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.39-.45.53-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.08.13.08.73-.16 1.41z"/></svg>', true, false),
-            btn('contattaci.html#mappa-box', 'Mappa', '<svg class="w-4 h-4 shrink-0 text-wix-teal" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>', false, false)
+            menuBtn
         );
         document.body.appendChild(dock);
     }
@@ -330,8 +338,9 @@ document.addEventListener('DOMContentLoaded', () => {
         aggiornaStato();
     }
 
-    // Menu mobile (<dialog id="mobile-menu">): card centrata + pulsante circolare flottante stile Tana di Lucifero
+    // Menu mobile (<dialog id="mobile-menu">): card centrata stile Tana di Lucifero, aperta dal tasto Menù nella dock
     const mobileMenu = document.getElementById('mobile-menu');
+    const menuOpen = document.getElementById('menu-open');
     const menuClose = document.getElementById('menu-close');
     if (!mobileMenu) return;
 
@@ -348,19 +357,7 @@ document.addEventListener('DOMContentLoaded', () => {
         chiusura = setTimeout(() => { if (mobileMenu.open) mobileMenu.close(); }, 220);
     };
 
-    let flottante = document.getElementById('menu-open');
-    if (!flottante) {
-        flottante = document.createElement('button');
-        flottante.type = 'button';
-        flottante.id = 'menu-open';
-        flottante.className = 'md:hidden fixed bottom-20 right-4 z-40 w-12 h-12 rounded-full bg-wix-teal hover:bg-wix-tealDark text-white shadow-lg flex items-center justify-center active:scale-95 transition-all';
-        flottante.setAttribute('aria-label', 'Apri menu');
-        flottante.setAttribute('aria-haspopup', 'dialog');
-        flottante.setAttribute('aria-controls', 'mobile-menu');
-        flottante.innerHTML = '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>';
-        document.body.appendChild(flottante);
-    }
-    flottante.addEventListener('click', apri);
+    if (menuOpen) menuOpen.addEventListener('click', apri);
 
     if (menuClose) menuClose.addEventListener('click', chiudi);
     mobileMenu.addEventListener('cancel', e => { e.preventDefault(); chiudi(); });
