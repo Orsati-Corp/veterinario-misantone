@@ -211,7 +211,7 @@ function prova(avviso, casi) {
 prova({ testo: '', fino: '', chiusiDal: '' }, [
     ['2026-04-13',  8*60,    false, 'Chiuso · apriamo alle 09:00'],                                                 // lunedì prima dell'apertura mattina
     ['2026-04-13',  9*60,    true,  'Aperto ora · fino alle 12:30'],                                                // lunedì apertura mattina
-    ['2026-04-13', 12*60+30, false, 'Solo urgenze (328 053 3005) · riapriamo alle 16:00'],                          // lunedì pausa pranzo (deviazione urgenze)
+    ['2026-04-13', 12*60+30, false, 'Pausa pranzo · urgenze (328 053 3005) · riapriamo alle 16:00'],                    // lunedì pausa pranzo (deviazione urgenze)
     ['2026-04-13', 16*60,    true,  'Aperto ora · fino alle 19:30'],                                                // lunedì apertura pomeriggio
     ['2026-04-13', 19*60+30, false, 'Urgenze fino alle 22:00 (328 053 3005) · riapriamo domani alle 09:00'],        // lunedì dopo chiusura fino alle 22
     ['2026-04-13', 22*60,    false, 'Chiuso · riapriamo domani alle 09:00'],                                        // lunedì dopo le 22
