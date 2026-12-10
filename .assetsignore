@@ -3,6 +3,8 @@
 .DS_Store
 .assetsignore
 .gitignore
+.git
+.wrangler
 .claude
 *.md
 # sorgenti degli stili: online va solo css/stile.css
