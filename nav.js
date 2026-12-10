@@ -348,16 +348,19 @@ document.addEventListener('DOMContentLoaded', () => {
         chiusura = setTimeout(() => { if (mobileMenu.open) mobileMenu.close(); }, 220);
     };
 
-    const flottante = document.createElement('button');
-    flottante.type = 'button';
-    flottante.id = 'menu-open';
-    flottante.className = 'md:hidden fixed bottom-20 right-4 z-40 w-12 h-12 rounded-full bg-wix-teal hover:bg-wix-tealDark text-white shadow-lg flex items-center justify-center active:scale-95 transition-all';
-    flottante.setAttribute('aria-label', 'Apri menu');
-    flottante.setAttribute('aria-haspopup', 'dialog');
-    flottante.setAttribute('aria-controls', 'mobile-menu');
-    flottante.innerHTML = '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>';
+    let flottante = document.getElementById('menu-open');
+    if (!flottante) {
+        flottante = document.createElement('button');
+        flottante.type = 'button';
+        flottante.id = 'menu-open';
+        flottante.className = 'md:hidden fixed bottom-20 right-4 z-40 w-12 h-12 rounded-full bg-wix-teal hover:bg-wix-tealDark text-white shadow-lg flex items-center justify-center active:scale-95 transition-all';
+        flottante.setAttribute('aria-label', 'Apri menu');
+        flottante.setAttribute('aria-haspopup', 'dialog');
+        flottante.setAttribute('aria-controls', 'mobile-menu');
+        flottante.innerHTML = '<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>';
+        document.body.appendChild(flottante);
+    }
     flottante.addEventListener('click', apri);
-    document.body.appendChild(flottante);
 
     if (menuClose) menuClose.addEventListener('click', chiudi);
     mobileMenu.addEventListener('cancel', e => { e.preventDefault(); chiudi(); });
