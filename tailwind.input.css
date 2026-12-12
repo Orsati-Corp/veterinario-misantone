@@ -71,7 +71,7 @@ html:has(dialog[open]) { overflow: hidden; }
 #mobile-menu.aperto { opacity: 1; transform: none; }
 #mobile-menu::backdrop { background-color: rgb(9 20 5 / 0); backdrop-filter: blur(0px); transition: background-color .22s ease, backdrop-filter .22s ease; }
 #mobile-menu.aperto::backdrop { background-color: rgb(9 20 5 / .4); backdrop-filter: blur(4px); }
-#mobile-menu a[aria-current="page"] { text-decoration: underline; text-underline-offset: 8px; text-decoration-thickness: 2px; }
+/* voce attiva del menu mobile: riga bianca (classi nell'HTML), niente sottolineatura */
 
 /* Lightbox galleria fotografica (stile Cosmos) */
 @keyframes dialog-in {
