@@ -176,6 +176,14 @@ PATH="/opt/homebrew/bin:/usr/local/bin:$PATH" npx tailwindcss@3.4.17 -i tailwind
 
 **Dopo ogni modifica a `css/stile.css` o `nav.js`**, cambiare la data in `?v=AAAAMMGG` nei link di tutte le pagine (anche `404.html`): i browser tengono in cache CSS e JS fino a un giorno, e senza la nuova data i telefoni vedono l'HTML nuovo con lo stile vecchio (successo il 12/12/2026 con il menu mobile).
 
+## Pubblicazione (verificato il 12/12/2026)
+
+- Il push su GitHub **non** pubblica: Cloudflare non è collegato al repository.
+- Si pubblica a mano, dopo il sì di Andrea e con `python3 controlla.py` verde, da una **copia pulita** (solo file salvati in git, così `.agents`, `.claude` e `foto-originali` non vanno online):
+  `D=$(mktemp -d) && git archive main | tar -x -C "$D" && cd "$D" && npx wrangler@4 deploy`
+- L'avviso "verify your email address" (code 10034) riguarda solo il sottodominio workers.dev: il dominio si aggiorna lo stesso. Dopo il deploy si controlla sempre il sito vero.
+- Da fare e idee (GEO, testi): `DA_FARE.md`.
+
 ## Verifica con `controlla.py`
 
 Prima di pubblicare o concludere una sessione di lavoro, eseguire:
