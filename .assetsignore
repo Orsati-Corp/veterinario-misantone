@@ -6,6 +6,7 @@
 .git
 .wrangler
 .claude
+.agents
 *.md
 # sorgenti degli stili: online va solo css/stile.css
 tailwind.config.js
