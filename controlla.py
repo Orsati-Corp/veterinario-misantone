@@ -92,6 +92,7 @@ for p, a in analisi.items():
         if val.startswith(ESTERNE):
             continue
         percorso, _, ancora = val.partition('#')
+        percorso = percorso.split('?')[0]  # ?v=... serve solo a forzare il nuovo file nei browser
         dest = (ROOT / percorso.lstrip('/')) if percorso else (ROOT / p)
         if percorso and not dest.exists():
             segnala(f'{p}: {attr}="{val}" punta a un file che non esiste')

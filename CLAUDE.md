@@ -174,6 +174,8 @@ Non usare CDN. Dopo ogni modifica alle classi HTML o JS, rigenerare `css/stile.c
 PATH="/opt/homebrew/bin:/usr/local/bin:$PATH" npx tailwindcss@3.4.17 -i tailwind.input.css -o css/stile.css --minify
 ```
 
+**Dopo ogni modifica a `css/stile.css` o `nav.js`**, cambiare la data in `?v=AAAAMMGG` nei link di tutte le pagine (anche `404.html`): i browser tengono in cache CSS e JS fino a un giorno, e senza la nuova data i telefoni vedono l'HTML nuovo con lo stile vecchio (successo il 12/12/2026 con il menu mobile).
+
 ## Verifica con `controlla.py`
 
 Prima di pubblicare o concludere una sessione di lavoro, eseguire:
