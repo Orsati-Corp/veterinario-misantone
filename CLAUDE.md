@@ -34,7 +34,7 @@ Versione 2026 del sito statico per **Ambulatorio Veterinario Misantone**, clinic
 - **Titolo / Logo header**: `Fraunces` (`font-title`, serif)
 - **Titoli e Intestazioni (`h1`, `h2`, `h3`)**: `Space Grotesk` (`font-heading`, sans-serif)
 - **Corpo del testo, navigazione, pulsanti**: `Poppins` (`font-sans`, sans-serif, regular 400 e bold 700)
-- **Didascalie e note footer**: `Poppins ExtraLight` (`font-extralight`, sans-serif, weight 200-400)
+- **Didascalie e note footer**: `Poppins` normale (`font-sans`). Dal ritocco del 12/12/2026 non si usa più `font-extralight` (Poppins ExtraLight): chiaro su verde-azzurro era poco leggibile. Testi mai sotto i 12 px.
 
 ### Palette colori (`tailwind.config.js`)
 - `wix-teal`: `#4D8495` (colore guida principale: testata, titoli, link attivi, pulsanti)
@@ -135,8 +135,8 @@ Per garantire assoluta coerenza grafica, tutte le pagine principali (`index.html
     <footer class="bg-wix-tealAlt text-wix-sage border-t border-white/15">
         <div class="max-w-[1040px] mx-auto px-6 md:px-10 py-8 flex flex-col md:flex-row items-center md:items-start justify-between gap-6">
             <div class="order-2 md:order-1 text-center md:text-left">
-                <p class="font-extralight text-[15px] leading-[1.5em] text-wix-sage">© 2026 Ambulatorio Veterinario Misantone · <a href="privacy.html" class="underline underline-offset-4 hover:text-white transition-colors">Privacy</a></p>
-                <p class="font-extralight text-[10px] leading-[1.4em] text-wix-sage/80 mt-0.5 mb-4">Logo image by sentavio on Freepik</p>
+                <p class="font-sans text-[15px] leading-[1.5em] text-wix-sage">© 2026 Ambulatorio Veterinario Misantone · <a href="privacy.html" class="underline underline-offset-4 hover:text-white transition-colors">Privacy</a></p>
+                <p class="font-sans text-[12px] leading-[1.4em] text-wix-sage/80 mt-0.5 mb-4">Logo image by sentavio on Freepik</p>
                 <div class="flex items-center justify-center md:justify-start gap-2.5">
                     <a href="https://www.facebook.com/AmbulatorioVeterinarioMisantone" target="_blank" rel="noopener noreferrer" aria-label="Pagina Facebook" class="p-2 rounded-full bg-white/10 hover:bg-white/20 transition-colors">
                         <img src="img/fb-white.png" alt="Facebook" width="27" height="27" class="w-5 h-5">
@@ -146,7 +146,7 @@ Per garantire assoluta coerenza grafica, tutte le pagine principali (`index.html
                     </a>
                 </div>
             </div>
-            <div class="order-1 md:order-2 text-center md:text-right font-extralight text-[15px] leading-[1.6em] text-white space-y-0.5">
+            <div class="order-1 md:order-2 text-center md:text-right font-sans text-[15px] leading-[1.6em] text-white space-y-0.5">
                 <p><a href="tel:+390861241533" class="hover:underline">0861 241533</a> · <a href="tel:+393283666840" class="hover:underline">328 3666840</a></p>
                 <p><a href="mailto:pasqualemisantone@gmail.com" class="hover:underline">pasqualemisantone@gmail.com</a></p>
                 <p class="text-wix-sage/90">Viale Bovio 175, 64100, Teramo (TE)</p>
