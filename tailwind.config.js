@@ -8,8 +8,8 @@ module.exports = {
         extend: {
             colors: {
                 wix: {
-                    teal: '#4D8495',
-                    tealAlt: '#4C8394',
+                    teal: '#437382',  // era #4D8495: scurito per il contrasto WCAG AA (4,5:1 anche su salvia)
+                    tealAlt: '#437382', // era #4C8394, stesso motivo
                     tealDark: '#3A6775',
                     sage: '#F6F9F5',
                     sageDeep: '#EBF2E9',
