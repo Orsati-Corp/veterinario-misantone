@@ -58,7 +58,7 @@ body { overflow-x: hidden; }
 a, button, summary, [role="button"] { touch-action: manipulation; }
 html:has(dialog[open]) { overflow: hidden; }
 #mobile-menu, #lightbox { overscroll-behavior: contain; }
-:focus-visible { outline: 2px solid #4D8495; outline-offset: 3px; }
+:focus-visible { outline: 2px solid #437382; outline-offset: 3px; }
 .skip-link { position: fixed; left: 1rem; top: -5rem; z-index: 100; background: #fff; color: #091405; padding: .75rem 1rem; border-radius: .25rem; font-weight: 700; }
 .skip-link:focus { top: 1rem; }
 

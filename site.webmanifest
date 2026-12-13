@@ -1,11 +1,11 @@
 {
   "name": "Ambulatorio Veterinario Misantone",
   "short_name": "Vet Misantone",
-  "description": "Clinica veterinaria a Teramo dal 1992 in Viale Giovanni Bovio 175.",
+  "description": "Ambulatorio veterinario a Teramo dal 1992 in Viale Giovanni Bovio 175.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FFFFFF",
-  "theme_color": "#4D8495",
+  "theme_color": "#437382",
   "lang": "it",
   "icons": [
     {

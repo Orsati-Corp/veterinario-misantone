@@ -4,7 +4,7 @@ Istruzioni per lavorare su questo repository.
 
 ## Cos'è questo progetto
 
-Versione 2026 del sito statico per **Ambulatorio Veterinario Misantone**, clinica veterinaria a Teramo (Viale Giovanni Bovio 175, attiva dal 1992, Direttore Sanitario Dott. Pasquale Misantone, Aut. Reg. n° 281 del 14/05/1996).
+Versione 2026 del sito statico per **Ambulatorio Veterinario Misantone**, ambulatorio veterinario a Teramo (Viale Giovanni Bovio 175, attiva dal 1992, Direttore Sanitario Dott. Pasquale Misantone, Aut. Reg. n° 281 del 14/05/1996).
 
 - Stesso layout, stessa struttura e organizzazione dei contenuti del sito originale Wix, ma con estetica moderna 2026: card arrotondate (`rounded-2xl`, `rounded-3xl`), ombre morbide (`shadow-card`, `shadow-cardHover`), bordi sottili semi-trasparenti (`border-wix-teal/15`, `border-wix-teal/10`), header sticky con effetto frosted glass (`bg-white/95 backdrop-blur-md`), pill di navigazione moderna, transizioni fluide e badge orari live.
 - Nessun passo di build al momento del deploy: tutto è servito così com'è (`css/stile.css` è compilato e committato).
@@ -14,7 +14,7 @@ Versione 2026 del sito statico per **Ambulatorio Veterinario Misantone**, clinic
 
 | File / cartella | Ruolo |
 |---|---|
-| `index.html` | Home page: header sticky con logo, social e barra a pill, hero con orari live, presentazione clinica, striscia fotografica di reparto (`img/home/`), quattro pilastri in card moderne, tabella orari, mappa e footer |
+| `index.html` | Home page: header sticky con logo, social e barra a pill, hero con orari live, presentazione dell'ambulatorio, striscia fotografica di reparto (`img/home/`), quattro pilastri in card moderne, tabella orari, mappa e footer |
 | `chi-siamo.html` | Chi siamo: hero con foto studio in card (`img/chi-siamo/hero.webp`), biografie del Dott. Pasquale Misantone e del Dott. Gabriele Misantone con espansione ("Leggi di più" / "Mostra meno"), galleria fotografica di 15 foto (`img/galleria/`) |
 | `servizi.html` | Servizi: panoramica delle prestazioni cliniche, chirurgiche e diagnostiche in card 2026 con 4 foto di reparto (`img/servizi/`) |
 | `contattaci.html` | Contattaci: foto hero in card (`img/contattaci/hero.webp`), 3 card interattive per i recapiti (telefono fisso 0861 241533, cellulare 328 3666840, email pasqualemisantone@gmail.com), badge emergenze (328 053 3005) e mappa Google Maps incorporata ("Come raggiungerci") con pulsante rapido |
@@ -37,8 +37,8 @@ Versione 2026 del sito statico per **Ambulatorio Veterinario Misantone**, clinic
 - **Didascalie e note footer**: `Poppins` normale (`font-sans`). Dal ritocco del 12/12/2026 non si usa più `font-extralight` (Poppins ExtraLight): chiaro su verde-azzurro era poco leggibile. Testi mai sotto i 12 px.
 
 ### Palette colori (`tailwind.config.js`)
-- `wix-teal`: `#4D8495` (colore guida principale: testata, titoli, link attivi, pulsanti)
-- `wix-tealAlt`: `#4C8394` (sfondo del footer)
+- `wix-teal`: `#437382` (era `#4D8495`, scurito il 13/12/2026 per il contrasto WCAG AA; colore guida principale: testata, titoli, link attivi, pulsanti)
+- `wix-tealAlt`: `#437382` (sfondo del footer; era `#4C8394`)
 - `wix-tealDark`: `#3A6775` (hover sui pulsanti principali)
 - `wix-sage`: `#F6F9F5` (sfondo chiaro salvia: barra menu desktop, menu mobile, card, sezione "Come raggiungerci")
 - `wix-sageDeep`: `#EBF2E9` (accento salvia per hover di bottoni e icone)
