@@ -4,6 +4,7 @@
 .assetsignore
 .gitignore
 .git
+.github
 .wrangler
 .claude
 .agents

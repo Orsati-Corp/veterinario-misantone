@@ -295,64 +295,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Mappa interattiva in Contattaci (zoom +/-, reset e trascinamento sicuro su mobile)
-    const mappaBox = document.getElementById('mappa-box');
-    const mappaImg = document.getElementById('mappa-img');
-    const zoomInBtn = document.getElementById('mappa-zoom-in');
-    const zoomOutBtn = document.getElementById('mappa-zoom-out');
-    const resetBtn = document.getElementById('mappa-reset');
-    if (mappaBox && mappaImg) {
-        let scala = 1, tx = 0, ty = 0, trascina = false, startX = 0, startY = 0;
-        const aggiornaStato = () => {
-            const zoomato = scala > 1;
-            mappaImg.style.touchAction = zoomato ? 'none' : 'pan-y';
-            mappaImg.style.transform = `translate(${tx}px, ${ty}px) scale(${scala})`;
-            if (resetBtn) resetBtn.classList.toggle('hidden', !zoomato);
-        };
-        const limita = () => {
-            const maxX = (mappaBox.clientWidth * (scala - 1)) / 2;
-            const maxY = (mappaBox.clientHeight * (scala - 1)) / 2;
-            tx = Math.max(-maxX, Math.min(maxX, tx));
-            ty = Math.max(-maxY, Math.min(maxY, ty));
-            aggiornaStato();
-        };
-        const cambiaZoom = delta => {
-            scala = Math.max(1, Math.min(2.4, +(scala + delta).toFixed(2)));
-            if (scala === 1) { tx = 0; ty = 0; }
-            limita();
-        };
-        if (zoomInBtn) zoomInBtn.addEventListener('click', () => cambiaZoom(0.35));
-        if (zoomOutBtn) zoomOutBtn.addEventListener('click', () => cambiaZoom(-0.35));
-        if (resetBtn) resetBtn.addEventListener('click', () => { scala = 1; tx = 0; ty = 0; aggiornaStato(); });
-        mappaBox.addEventListener('dblclick', e => {
-            if (e.target.closest('a, button')) return;
-            cambiaZoom(scala < 2 ? 0.45 : -2);
-        });
-        mappaImg.addEventListener('pointerdown', e => {
-            if (e.pointerType === 'touch' && scala <= 1) return;
-            if (scala <= 1) cambiaZoom(0.35);
-            trascina = true;
-            startX = e.clientX - tx;
-            startY = e.clientY - ty;
-            mappaImg.style.transition = 'none';
-            try { mappaImg.setPointerCapture(e.pointerId); } catch {}
-        });
-        mappaImg.addEventListener('pointermove', e => {
-            if (!trascina) return;
-            tx = e.clientX - startX;
-            ty = e.clientY - startY;
-            limita();
-        });
-        const fineTrascina = () => {
-            if (!trascina) return;
-            trascina = false;
-            mappaImg.style.transition = '';
-        };
-        mappaImg.addEventListener('pointerup', fineTrascina);
-        mappaImg.addEventListener('pointercancel', fineTrascina);
-        aggiornaStato();
-    }
-
     // Menu mobile (<dialog id="mobile-menu">): card centrata stile Tana di Lucifero, aperta dal tasto Menù nella dock
     const mobileMenu = document.getElementById('mobile-menu');
     const menuOpen = document.getElementById('menu-open');

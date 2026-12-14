@@ -1,0 +1,29 @@
+name: Pubblicazione in produzione (approvazione manuale)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  collauda-e-pubblica:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Esegui controlli automatici
+        run: python3 controlla.py
+
+      - name: Controlla assenza segreti (Gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Pubblica su Cloudflare dell'ambulatorio
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy

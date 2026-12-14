@@ -6,7 +6,7 @@
     <title>Ambulatorio Veterinario Misantone | Veterinario a Teramo</title>
     <meta name="description" content="Dal 1992 l'Ambulatorio Veterinario Misantone a Teramo (Viale Giovanni Bovio 175) si occupa di medicina interna, chirurgia, esami di laboratorio, radiologia, ecografia e day hospital.">
     <meta property="og:title" content="Ambulatorio Veterinario Misantone | Veterinario a Teramo">
-    <meta property="og:description" content="Dal 1992 ci occupiamo della salute del tuo amico a quattro zampe a Teramo in Viale Giovanni Bovio 175.">
+    <meta property="og:description" content="Dal 1992 ci occupiamo della salute dei vostri animali da compagnia a Teramo in Viale Giovanni Bovio 175.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="it_IT">
     <meta property="og:url" content="https://veterinariomisantone.it/">
@@ -29,13 +29,36 @@
     {
       "@context": "https://schema.org",
       "@type": "VeterinaryCare",
+      "@id": "https://veterinariomisantone.it/#ambulatorio",
       "name": "Ambulatorio Veterinario Misantone",
+      "foundingDate": "1992",
       "vatID": "IT01712010675",
       "url": "https://veterinariomisantone.it/",
       "image": "https://veterinariomisantone.it/img/og.jpg",
       "hasMap": "https://maps.google.com/?q=Ambulatorio+Veterinario+Misantone+Viale+Giovanni+Bovio+175+Teramo",
       "telephone": "+390861241533",
       "email": "pasqualemisantone@gmail.com",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+390861241533",
+          "contactType": "customer service",
+          "availableLanguage": "it"
+        },
+        {
+          "@type": "ContactPoint",
+          "telephone": "+393280533005",
+          "contactType": "emergency",
+          "availableLanguage": "it"
+        }
+      ],
+      "availableService": [
+        { "@type": "MedicalProcedure", "name": "Visite veterinarie" },
+        { "@type": "MedicalTest", "name": "Esami di laboratorio" },
+        { "@type": "SurgicalProcedure", "name": "Chirurgia veterinaria" },
+        { "@type": "DiagnosticProcedure", "name": "Radiologia ed ecografia" },
+        { "@type": "MedicalProcedure", "name": "Day hospital" }
+      ],
       "areaServed": {
         "@type": "City",
         "name": "Teramo"
@@ -538,6 +561,6 @@
         </div>
     </footer>
 
-    <script src="nav.js?v=20261212" defer></script>
+    <script src="nav.js?v=20261214" defer></script>
 </body>
 </html>
